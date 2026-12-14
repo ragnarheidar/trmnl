@@ -1,0 +1,54 @@
+<div class="view">
+  <div class="title title--xlarge text--center">Úrkoma og vindur síðustu klukkustund</div>
+  <div class="divider"></div>
+  <div class="layout">
+    <div class="columns gap--large">
+      <div class="column">
+        <span class="value value--small">Mesta úrkoma</span>
+        <table class="table">
+          <thead>
+            <tr>
+              <th><span class="label label--small">veðurstöð</span></th>
+              <th><span class="label label--small">mm</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in data.top6_r %}
+            <tr>
+              <td><span class="value value--small">{{ s.name }}</span></td>
+              <td><span class="value value--small">{% assign t = s.r | round: 1 %}{% assign ts = t | append: '' %}{{ t }}{% unless ts contains '.' %}.0{% endunless %}</span></td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="2"><span class="value value--small">Engin úrkoma</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="column">
+        <span class="value value--small">Mesti vindur (10 mín. meðaltal)</span>
+        <table class="table">
+          <thead>
+            <tr>
+              <th><span class="label label--small">veðurstöð</span></th>
+              <th><span class="label label--small">m/s</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in data.top6_fx %}
+            <tr>
+              <td><span class="value value--small">{{ s.name }}</span></td>
+              <td><span class="value value--small">{% assign t = s.fx | round: 1 %}{% assign ts = t | append: '' %}{{ t }}{% unless ts contains '.' %}.0{% endunless %}</span></td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="2"><span class="value value--small">Engin gögn</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
