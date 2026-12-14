@@ -1,0 +1,18 @@
+---
+strategy: polling
+no_screen_padding: 'no'
+dark_mode: 'no'
+static_data: ''
+polling_verb: get
+framework_version: 2.3.7
+serverless_language: node
+refresh_interval_floor: ''
+polling_url: https://api.vedur.is/weather/observations/aws/hour/latest?parameters=basic
+polling_headers: ''
+polling_body: ''
+id: 263282
+oauth_enabled: 'false'
+oauth_pkce_enabled: 'no'
+name: Hæsti og lægsti hiti síðustu klukkustund
+description: ''
+refresh_interval: 15

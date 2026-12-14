@@ -1,0 +1,48 @@
+<div class="view">
+  <span class="title title--xlarge">
+    <p class="text--center">Hæsti og lægsti hiti síðustu klukkustund</p>
+  </span>
+  <div class="divider"></div>
+  <div class="layout">
+    <div class="columns gap--large">
+      <div class="column">
+        <span class="value value--small">Heitast</span>
+        <table class="table">
+          <thead>
+            <tr>
+              <th><span class="label label--small">veðurstöð</span></th>
+              <th><span class="label label--small">hiti °C</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in (0..5) %}
+            <tr>
+              <td><span class="value value--small">{{data.top6[i].name}}</span></td>
+              <td><span class="value value--small">{% assign t = data.top6[i].tx | round: 1 %}{% assign ts = t | append: '' %}{{ t }}{% unless ts contains '.' %}.0{% endunless %}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="column">
+        <span class="value value--small">Kaldast</span>
+        <table class="table">
+          <thead>
+            <tr>
+              <th><span class="label label--small">veðurstöð</span></th>
+              <th><span class="label label--small">hiti °C</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in (0..5) %}
+            <tr>
+              <td><span class="value value--small">{{data.bottom6[i].name}}</span></td>
+              <td><span class="value value--small">{% assign t = data.bottom6[i].tn | round: 1 %}{% assign ts = t | append: '' %}{{ t }}{% unless ts contains '.' %}.0{% endunless %}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
