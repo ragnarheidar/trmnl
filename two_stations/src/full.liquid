@@ -1,0 +1,156 @@
+<div class="columns">
+  <div class="column">
+<div class="layout layout--col gap--space-between">
+   <span class="value value--small">{{data[0].name}}</span>
+  <span class="label label--underline">Mæling frá kl. {{data[0].time  | date: "%H:%M %d-%m-%Y " }}</span>
+   <div class="item">
+      <div class="meta"></div>
+      <div class="content">
+         <span class="label label--small">Hiti</span>
+         <span class="value value--tnums value--xlarge">{{data[0].t | round: 1}}°C</span>
+         <span class="label label--small">Daggarmark</span>
+         <span class="value value--tnums value--xsmall">{{data[0].td | round: 1}} °C</span>
+      </div>
+   </div>
+   <div class="w-full b-h-gray-5"></div>
+   <div class="item">
+      <div class="meta"></div>
+      <div class="content">
+         <span class="label label--small">Vindur</span>
+         <span class="value value-tnums">
+         {% assign deg = data[0].d | plus: 0 %}
+         {% if deg < 11.25 or deg >= 348.75 %}
+         N
+         {% elsif deg < 33.75 %}
+         NNA
+         {% elsif deg < 56.25 %}
+         NA
+         {% elsif deg < 78.75 %}
+         ANA
+         {% elsif deg < 101.25 %}
+         A
+         {% elsif deg < 123.75 %}
+         ASA
+         {% elsif deg < 146.25 %}
+         SA
+         {% elsif deg < 168.75 %}
+         SSA
+         {% elsif deg < 191.25 %}
+         S
+         {% elsif deg < 213.75 %}
+         SSV
+         {% elsif deg < 236.25 %}
+         SV
+         {% elsif deg < 258.75 %}
+         VSV
+         {% elsif deg < 281.25 %}
+         V
+         {% elsif deg < 303.75 %}
+         VNV
+         {% elsif deg < 326.25 %}
+         NV
+         {% else %}
+         NNV
+         {% endif %} {{data[0].f | round: 1}} m/s
+         </span>
+         <span class="label label--small">Mesta vindhviða síðustu 10 mín.</span>
+         <span class="value value--tnums value--xsmall">{{data[0].fg | round: 1}} m/s</span>
+      </div>
+   </div>
+   <div class="w-full b-h-gray-5"></div>
+   <div class="grid grid--cols-2">
+      <div class="item">
+         <div class="meta"></div>
+         <div class="content">
+           <span class="label label--small">Rakastig</span>
+           <span class="value value--tnums value--small">{{data[0].rh}}%</span>
+         </div>
+      </div>
+      <div class="item">
+         <div class="meta"></div>
+         <div class="content">
+           <span class="label label--small">Loftþrýstingur</span>
+           <span class="value value--tnums value--small">{{data[0].ps | round}} hPa</span>
+         </div>
+      </div>
+     
+   </div>
+           
+</div>
+</div>
+  <div class="column">
+    <div class="layout layout--col gap--space-between">
+   <span class="value value--small">{{data[1].name}}</span>
+      <span class="label label--underline">Mæling frá kl. {{data[0].time  | date: "%H:%M %d-%m-%Y " }}</span>
+   <div class="item">
+      <div class="meta"></div>
+      <div class="content">
+         <span class="label label--small">Hiti</span>
+         <span class="value value--tnums value--xlarge">{{data[1].t | round: 1}}°C</span>
+         <span class="label label--small">Daggarmark</span>
+         <span class="value value--tnums value--xsmall">{{data[1].td | round: 1}} °C</span>
+      </div>
+   </div>
+   <div class="w-full b-h-gray-5"></div>
+   <div class="item">
+      <div class="meta"></div>
+      <div class="content">
+         <span class="label label--small">Vindur</span>
+         <span class="value value-tnums">
+         {% assign deg = data[1].d | plus: 0 %}
+         {% if deg < 11.25 or deg >= 348.75 %}
+         N
+         {% elsif deg < 33.75 %}
+         NNA
+         {% elsif deg < 56.25 %}
+         NA
+         {% elsif deg < 78.75 %}
+         ANA
+         {% elsif deg < 101.25 %}
+         A
+         {% elsif deg < 123.75 %}
+         ASA
+         {% elsif deg < 146.25 %}
+         SA
+         {% elsif deg < 168.75 %}
+         SSA
+         {% elsif deg < 191.25 %}
+         S
+         {% elsif deg < 213.75 %}
+         SSV
+         {% elsif deg < 236.25 %}
+         SV
+         {% elsif deg < 258.75 %}
+         VSV
+         {% elsif deg < 281.25 %}
+         V
+         {% elsif deg < 303.75 %}
+         VNV
+         {% elsif deg < 326.25 %}
+         NV
+         {% else %}
+         NNV
+         {% endif %} {{data[1].f | round: 1}} m/s
+         </span>
+         <span class="label label--small">Mesta vindhviða síðustu 10 mín.</span>
+         <span class="value value--tnums value--xsmall">{{data[1].fg | round: 1}} m/s</span>
+      </div>
+   </div>
+   <div class="w-full b-h-gray-5"></div>
+   <div class="grid grid--cols-2">
+      <div class="item">
+         <div class="meta"></div>
+         <div class="content">
+           <span class="label label--small">Rakastig</span>
+           <span class="value value--tnums value--small">{{data[1].rh}}%</span>
+         </div>
+      </div>
+      <div class="item">
+         <div class="meta"></div>
+         <div class="content">
+           <span class="label label--small">Loftþrýstingur</span>
+           <span class="value value--tnums value--small">{{data[1].ps | round}} hPa</span>
+         </div>
+      </div>
+   </div>
+  </div>

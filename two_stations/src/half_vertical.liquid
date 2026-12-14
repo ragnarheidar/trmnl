@@ -1,0 +1,74 @@
+<div class="layout layout--col gap--space-between">
+   <span class="title">Reykjavíkurflugvöllur</span>
+   <div class="item">
+      <div class="meta"></div>
+      <div class="content">
+         <span class="label label--small">Hiti:</span>
+         <span class="value value--tnums value--xlarge">{{data[0].t | round: 1}}°C</span>
+         <span class="label label--small">Daggarmark:</span>
+         <span class="value value--tnums value--xsmall">{{data[0].td | round: 1}} °C</span>
+      </div>
+   </div>
+   <div class="w-full b-h-gray-5"></div>
+   <div class="item">
+      <div class="meta"></div>
+      <div class="content">
+         <span class="label label--small">Vindur</span>
+         <span class="value value-tnums">
+         {% assign deg = data[0].d | plus: 0 %}
+         {% if deg < 11.25 or deg >= 348.75 %}
+         Norðan
+         {% elsif deg < 33.75 %}
+         Norðnorðaustan
+         {% elsif deg < 56.25 %}
+         Norðaustan
+         {% elsif deg < 78.75 %}
+         Austnorðaustan
+         {% elsif deg < 101.25 %}
+         Austan
+         {% elsif deg < 123.75 %}
+         Austsuðaustan
+         {% elsif deg < 146.25 %}
+         Suðaustan
+         {% elsif deg < 168.75 %}
+         Suðsuðaustan
+         {% elsif deg < 191.25 %}
+         Sunnan
+         {% elsif deg < 213.75 %}
+         Suðsuðvestan
+         {% elsif deg < 236.25 %}
+         Suðvestan
+         {% elsif deg < 258.75 %}
+         Vestsuðvestan
+         {% elsif deg < 281.25 %}
+         Vestan
+         {% elsif deg < 303.75 %}
+         Vestnorðvestan
+         {% elsif deg < 326.25 %}
+         Norðvestan
+         {% else %}
+         Norðnorðvestan
+         {% endif %} {{data[0].f | round: 1}} m/ss
+         </span>
+         <span class="label label--small">Mesta vindhviða síðustu 10 mín.</span>
+         <span class="value value--tnums value--xsmall">{{data[0].fg | round: 1}} m/s</span>
+      </div>
+   </div>
+   <div class="w-full b-h-gray-5"></div>
+   <div class="grid grid--cols-2">
+      <div class="item">
+         <div class="meta"></div>
+         <div class="content">
+           <span class="label label--small">Rakastig</span>
+           <span class="value value--tnums value--small">{{data[0].rh}}%</span>
+         </div>
+      </div>
+      <div class="item">
+         <div class="meta"></div>
+         <div class="content">
+           <span class="label label--small">Loftþrýstingur</span>
+           <span class="value value--tnums value--small">{{data[0].ps}} hPa</span>
+         </div>
+      </div>
+   </div>
+</div>
