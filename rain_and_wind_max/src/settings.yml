@@ -7,7 +7,7 @@ polling_verb: get
 framework_version: 2.3.7
 serverless_language: node
 refresh_interval_floor: ''
-polling_url: https://api.vedur.is/weather/observations/aws/hour/latest?parameters=basic
+polling_url: https://api.vedur.is/weather/observations/aws/day/latest?parameters=basic
 polling_headers: ''
 polling_body: ''
 id: 569501
